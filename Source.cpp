@@ -3,7 +3,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
-#include <string> // <--- NEW: Needed for converting score to text
+#include <string> 
 
 /* general info
 ========singkatan
@@ -16,6 +16,7 @@ fire 32 32
 retryButton 128 64
 gameOverSC
 */
+
 // Struct for generic moving object
 struct FallingObject {
     float x, y;
@@ -40,15 +41,18 @@ struct Bullet {
 bool isColliding(float x1, float y1, float w1, float h1, float x2, float y2, float w2, float h2)
 {
     // Check if the gap between them is too small (meaning they overlap)
-    if (abs(x1 - x2) < (w1 + w2) / 2 && abs(y1 - y2) < (h1 + h2) / 2)
+    if (abs(x1 - x2) // jarak horizontal (x) benda 1 dan 2
+        < (w1 + w2) / 2 // lebar benda 1 dan 2 ditambah terus di rata rata
+                        // buat bikin hit box
+        && abs(y1 - y2) < (h1 + h2) / 2)
     {
-        return true; // Crash!
+        return true; 
     }
     return false; // Safe
 };
 
 void DrawScore(int score, float x, float y, float size, const std::vector<int>& numberTextures) {
-    std::string scoreStr = std::to_string(score);
+    std::string scoreStr = std::to_string(score); //pake std:: karena gak pake using namespace std
     float currentX = x;
 
     for (char c : scoreStr) {
